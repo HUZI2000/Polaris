@@ -1,0 +1,25 @@
+{
+  "name": "polaris",
+  "version": "1.0.0",
+  "description": "Compliance middleware and dashboard for AI agents on Base",
+  "private": true,
+  "workspaces": [
+    "packages/middleware",
+    "packages/dashboard",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev":              "concurrently \"npm run dev:middleware\" \"npm run dev:dashboard\"",
+    "dev:middleware":   "npm run dev --workspace=packages/middleware",
+    "dev:dashboard":    "npm run dev --workspace=packages/dashboard",
+    "build":            "npm run build --workspaces",
+    "build:contracts":  "cd packages/contracts && npx hardhat compile",
+    "install:all":      "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
